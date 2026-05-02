@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather-Driven Music Player</title>
+  
+  <link rel="icon" type="image/x-icon" href="icons/favicon.ico">
+  <link rel="stylesheet" href="styles/style.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <audio id="weatherAudio"></audio>
+
+  <div class="app-wrapper">
+    <div class="player-container">
+      
+      <div class="search-section">
+        <input spellcheck="false" class="search-input desktop-search" id="searchCity" type="text" autocomplete="off" placeholder="Search City for Vibes...">
+        <input spellcheck="false" class="search-input mobile-search" id="mobileSearchCity" type="text" autocomplete="off" placeholder="Search City...">
+      </div>
+
+      <div class="album-art-container">
+        <div class="vinyl-record" id="vinylRecord">
+          <div class="vinyl-cover" id="vinylCover"></div>
+          <div class="vinyl-center"></div>
+        </div>
+      </div>
+
+      <div class="track-info">
+        <h2 class="now-playing" id="nowPlaying">Ready to Play</h2>
+        <h3 class="location-name" id="locationName">Enter a city...</h3>
+      </div>
+      
+      <div class="player-controls">
+        <button id="playPauseBtn" class="control-btn" disabled>
+          <svg id="playIcon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <svg id="pauseIcon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+        </button>
+      </div>
+
+      <div class="secondary-stats">
+        <div class="stat-card">
+          <span class="stat-label">BPM (Temp)</span>
+          <span class="stat-value" id="temperatureValue">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Vibe (Weather)</span>
+          <span class="stat-value" id="weatherType">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Intensity (Wind)</span>
+          <span class="stat-value" id="windSpeedValue">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Reverb (Humid)</span>
+          <span class="stat-value" id="humidityValue">-</span>
+        </div>
+      </div>
+      
+      <div class="daily-forecast" id="forecastContainerWrapper" style="display: none;">
+        <h3 class="forecast-label">Upcoming Tracks</h3>
+        <div id="forecast-container" class="forecast-container"></div>
+      </div>
+      
+    </div>
+  </div>
+
+  <script src="scripts/script.js"></script>
+  <script src="scripts/mobile.js"></script>
+</body>
+</html>
